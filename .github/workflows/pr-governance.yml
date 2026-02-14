@@ -1,0 +1,16 @@
+name: PR Governance
+on:
+  pull_request:
+    types: [opened, edited, synchronize]
+jobs:
+  branch-naming:
+    name: Branch Naming
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch name
+        run: |
+          BRANCH="${{ github.head_ref }}"
+          if [[ ! "$BRANCH" =~ ^(feature|fix|hotfix|chore|docs|refactor|test)/ ]]; then
+            echo "::error::Branch name must start with feature/, fix/, hotfix/, chore/, docs/, refactor/, or test/"
+            exit 1
+          fi
